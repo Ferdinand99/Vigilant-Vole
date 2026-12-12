@@ -1,9 +1,9 @@
 //! What makes this build Vigilant Vole, as far as the shared kit
 //! (`crate::kit`) is concerned.
 
-use crate::kit::config::KitConfig;
+use crate::kit::config::{KitConfig, KitFeatures};
 use crate::kit::notify::webhook::Wording;
-use crate::kit::page::{NavItem, SettingsTab, TabAccess, Ui};
+use crate::kit::page::{NavItem, SettingsTab, Shell, Sidebar, TabAccess, Ui};
 
 /// The product's name.
 pub const NAME: &str = "Vigilant Vole";
@@ -134,9 +134,9 @@ pub static KIT: KitConfig = KitConfig {
                 icon: "bell",
                 access: TabAccess::Editors,
             },
-            SettingsTab::USERS,
             SettingsTab::SECURITY,
             SettingsTab::TOKENS,
+            SettingsTab::USERS,
             SettingsTab {
                 id: "agents",
                 href: "/settings/agents",
@@ -179,11 +179,119 @@ pub static KIT: KitConfig = KitConfig {
     // Our General page is our own (`api::settings`): it has fields the
     // kit's doesn't (retention, public badges, agent confirmation).
     general: None,
-    features: &crate::kit::config::KitFeatures::DEFAULT,
+    // The side menu, made from the navigation above and the settings tabs
+    // (under the heading "Settings", as the pages are named in the texts).
+    features: &KitFeatures {
+        shell: Shell::Sidebar(&Sidebar::DEFAULT),
+        ..KitFeatures::DEFAULT
+    },
 };
 
 /// Installs [`KIT`] as the kit's configuration. Runs at start-up (`main`,
 /// [`crate::server::prepare`]) and before every test binary's tests.
 pub fn install() {
     crate::kit::config::install(&KIT);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::kit::auth::Role;
+    use crate::kit::page::{PageCtx, UserView};
+
+    fn page(role: Role, nav: &'static str, subnav: &'static str) -> PageCtx {
+        PageCtx {
+            title: "Page".into(),
+            nav,
+            subnav,
+            user: Some(UserView {
+                id: 1,
+                username: "ada".into(),
+                display_name: "Ada".into(),
+                role,
+                initials: "A".into(),
+            }),
+            site_name: "Site".into(),
+            flash: None,
+            lang: "en".into(),
+            dir: "ltr",
+        }
+    }
+
+    /// The menu's sections as `(heading, [href])`.
+    fn menu(role: Role) -> Vec<(Option<&'static str>, Vec<&'static str>)> {
+        page(role, "", "")
+            .sidebar_in(&KIT)
+            .expect("the product uses the side menu")
+            .sections
+            .into_iter()
+            .map(|s| (s.heading, s.items.iter().map(|i| i.href).collect()))
+            .collect()
+    }
+
+    #[test]
+    fn an_admin_sees_the_navigation_and_every_settings_page() {
+        assert_eq!(
+            menu(Role::Admin),
+            vec![
+                (None, vec!["/", "/status-pages", "/maintenance"]),
+                (
+                    Some("nav.settings"),
+                    vec![
+                        "/settings/general",
+                        "/settings/notifications",
+                        "/settings/security",
+                        "/settings/tokens",
+                        "/settings/users",
+                        "/settings/agents",
+                        "/settings/integrations",
+                        "/settings/browsers",
+                        "/settings/backup"
+                    ]
+                ),
+            ]
+        );
+    }
+
+    #[test]
+    fn an_editor_and_a_viewer_see_only_the_settings_they_may_open() {
+        let settings = |role| menu(role).remove(1).1;
+        assert_eq!(
+            settings(Role::Editor),
+            [
+                "/settings/notifications",
+                "/settings/security",
+                "/settings/tokens"
+            ]
+        );
+        assert_eq!(
+            settings(Role::Viewer),
+            ["/settings/security", "/settings/tokens"]
+        );
+    }
+
+    #[test]
+    fn the_current_page_is_marked_by_its_nav_or_tab_id() {
+        let current = |nav, subnav| -> Vec<&'static str> {
+            page(Role::Admin, nav, subnav)
+                .sidebar_in(&KIT)
+                .unwrap()
+                .sections
+                .into_iter()
+                .flat_map(|s| s.items)
+                .filter(|i| i.current)
+                .map(|i| i.href)
+                .collect()
+        };
+        assert_eq!(current("dashboard", ""), ["/"]);
+        assert_eq!(current("status-pages", ""), ["/status-pages"]);
+        assert_eq!(current("maintenance", ""), ["/maintenance"]);
+        assert_eq!(
+            current("settings", "notifications"),
+            ["/settings/notifications"]
+        );
+        assert_eq!(current("settings", "backup"), ["/settings/backup"]);
+        // A page of the settings area that no entry names marks nothing.
+        assert!(current("settings", "").is_empty());
+    }
 }

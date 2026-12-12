@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+import pytest
 from playwright.sync_api import APIRequestContext, Page, expect
 
 from conftest import App, ContextFactory
@@ -11,8 +12,11 @@ from fixture_servers import HttpTarget
 from helpers import check_now, create_monitor_http
 
 
-def drag_handle_above(page: Page, handle, target) -> None:
-    """Pointer drag of `handle` until it sits above `target` (real mouse events)."""
+def drag_handle_above(page: Page, handle, target, release: str = "inside") -> None:
+    """Pointer drag of `handle` until it sits above `target` (real mouse events), then let go.
+
+    `release` says where: "inside" the list, "above" it (over the section header) or "aside"
+    (sideways, off the narrow handle but still over the row)."""
     hb = handle.bounding_box()
     tb = target.bounding_box()
     assert hb and tb
@@ -21,12 +25,57 @@ def drag_handle_above(page: Page, handle, target) -> None:
     page.mouse.down()
     page.mouse.move(x, y - 8, steps=4)
     page.mouse.move(x, tb["y"] + 2, steps=12)
-    page.mouse.move(x, tb["y"] - 4, steps=4)
+    if release == "above":
+        page.mouse.move(x, tb["y"] - 4, steps=4)
+    elif release == "aside":
+        page.mouse.move(x + 220, tb["y"] + 6, steps=6)
+    else:
+        page.mouse.move(x, tb["y"] + 6, steps=4)
     page.mouse.up()
 
 
 def section_order(page: Page) -> list[str]:
     return [t.strip() for t in page.locator("#sp-sections [data-sortable-group] .list-title").all_inner_texts()]
+
+
+@pytest.mark.parametrize("release", ["inside", "above", "aside"])
+def test_dragging_saves_wherever_the_pointer_is_released(
+    release: str, admin_page: Page, admin_api: APIRequestContext, http_target: HttpTarget
+) -> None:
+    """Moving the item in the page drops the handle's pointer capture; the drag must still end, and
+    save the new order, when the pointer is let go over the section header or away from the handle."""
+    http_target.up()
+    one = create_monitor_http(admin_api, monitor_type="http", name=f"Drag {release} one", target_url=http_target.url)
+    two = create_monitor_http(admin_api, monitor_type="http", name=f"Drag {release} two", target_url=http_target.url + "?two=1")
+    r = admin_api.post(
+        "/api/v1/status-pages",
+        data={"title": f"Drag {release}", "slug": f"drag-{release}", "published": False, "sections": [{"name": "Burrows", "monitor_ids": [one, two]}]},
+    )
+    assert r.status == 201, (r.status, r.text())
+    body = r.json()
+    page_id = int((body.get("data") or body)["id"])
+
+    page = admin_page
+    page.goto(f"/status-pages/{page_id}/edit")
+    section = page.locator("#sp-sections section[data-sortable-item]").filter(has=page.locator('input[value="Burrows"]'))
+    items = section.locator("li[data-sortable-item]")
+    expect(items).to_have_count(2)
+    with page.expect_response(lambda r: r.url.endswith(f"/status-pages/{page_id}/order") and r.request.method == "POST") as resp:
+        drag_handle_above(
+            page,
+            section.get_by_role("button", name=f"Reorder Drag {release} two. Use Alt and the arrow keys."),
+            items.filter(has_text=f"Drag {release} one"),
+            release,
+        )
+    assert resp.value.ok, resp.value.status
+    expect(items.locator(".list-title")).to_have_text([f"Drag {release} two", f"Drag {release} one"])
+    expect(page.locator(".is-dragging")).to_have_count(0)
+    page.reload()
+    expect(
+        page.locator("#sp-sections section[data-sortable-item]")
+        .filter(has=page.locator('input[value="Burrows"]'))
+        .locator("li[data-sortable-item] .list-title")
+    ).to_have_text([f"Drag {release} two", f"Drag {release} one"])
 
 
 def test_status_page_end_to_end(

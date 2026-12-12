@@ -30,15 +30,21 @@
 <time datetime="{{ datetime }}" data-relative title="{{ datetime }} UTC">{{ datetime }}</time>
 {%- endmacro %}
 
-{#- Page header. Actions go in the call body (may be empty). -#}
-{% macro page_header(title, subtitle = "", back_href = "", back_label = "") -%}
+{#- Page header. Actions go in the call body (may be empty). `icon` (a name from
+    icons.svg) is shown beside the title by products that use the side-menu shell;
+    use it on signed-in pages only (the shell, and the CSS that sizes the icon, are theirs). -#}
+{% macro page_header(title, subtitle = "", back_href = "", back_label = "", icon = "") -%}
 <header class="page-head">
   {%- if !back_href.is_empty() %}
   <a class="page-back" href="{{ back_href }}"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#chevron-left"></use></svg>{% if back_label.is_empty() %}{{ tr("common.back") }}{% else %}{{ back_label }}{% endif %}</a>
   {%- endif %}
   <div class="page-head-row">
     <div class="page-head-text">
+      {%- if !icon.is_empty() && kit_features().sidebar() %}
+      <h1 class="page-title page-title-icon"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#{{ icon }}"></use></svg><span>{{ title }}</span></h1>
+      {%- else %}
       <h1 class="page-title">{{ title }}</h1>
+      {%- endif %}
       {%- if !subtitle.is_empty() %}
       <p class="page-sub">{{ subtitle }}</p>
       {%- endif %}

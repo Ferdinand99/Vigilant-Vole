@@ -2,7 +2,7 @@
 {% import "kit/macros.html" as m %}
 
 {% block settings_content %}
-{% call m::page_header(tr("nav.browsers"), tr("rb.sub")) %}
+{% call m::page_header(tr("nav.browsers"), tr("rb.sub"), "", "", "browser") %}
   <button type="button" class="btn btn-primary" data-sheet-open="#new-browser" commandfor="new-browser" command="show-modal">{{ m::icon("plus") }}<span>{{ tr("rb.add") }}</span></button>
 {% endcall %}
 

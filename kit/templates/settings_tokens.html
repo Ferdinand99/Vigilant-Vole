@@ -2,7 +2,7 @@
 {% import "macros.html" as m %}
 
 {% block settings_content %}
-{% call m::page_header(tr("nav.api_tokens"), tr("tokens.sub")) %}
+{% call m::page_header(tr("nav.api_tokens"), tr("tokens.sub"), "", "", "key") %}
   <button type="button" class="btn btn-primary" data-sheet-open="#new-token" commandfor="new-token" command="show-modal">{{ m::icon("plus") }}<span>{{ tr("tokens.new") }}</span></button>
 {% endcall %}
 

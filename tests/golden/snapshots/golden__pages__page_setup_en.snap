@@ -59,7 +59,7 @@ content-type: text/html; charset=utf-8
   <div class="field">
   <label class="label" for="f-site_name">Site name</label>
   <input id="f-site_name" name="site_name" type="text" value="Vigilant Vole" placeholder="Acme status…" autocomplete="off" aria-describedby="f-site_name-help">
-  <p class="help" id="f-site_name-help">Shown in the top bar and in notifications.</p>
+  <p class="help" id="f-site_name-help">Shown beside the logo and in notifications.</p>
 </div>
 
   <input type="hidden" name="timezone" value="UTC" data-detect-timezone>

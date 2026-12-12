@@ -21,6 +21,8 @@ content-type: text/html; charset=utf-8
   <meta name="apple-mobile-web-app-title" content="Golden Vole">
   <link rel="preload" href="/static/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/shell.css">
+  <script src="/static/shell.js"></script>
   <script src="/static/theme.js"></script>
   <script src="/static/htmx.min.js" defer></script>
   <script src="/static/sse.js" defer></script>
@@ -28,26 +30,59 @@ content-type: text/html; charset=utf-8
   <script src="/static/passkeys.js" defer></script>
   
 </head>
-<body>
+<body class="has-side">
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="topbar">
-    <div class="topbar-inner container">
+  <div class="shell">
+    <header class="side-top">
+      <button class="side-btn" type="button" data-side-open aria-controls="side" aria-expanded="false" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#menu"></use></svg></button>
       <a class="brand" href="/">
         <img src="/static/favicon.svg" alt="" width="28" height="28">
         <span>Golden Vole</span>
       </a>
-
-      <nav class="topnav" aria-label="Main" hx-boost="true" hx-swap="innerHTML transition:true">
-        <a class="topnav-link" href="/">Dashboard</a>
-        <a class="topnav-link" href="/status-pages">Status pages</a>
-        <a class="topnav-link" href="/maintenance">Maintenance</a>
-        <a class="topnav-link" href="/settings" aria-current="page">Settings</a>
+    </header>
+    <div class="side-backdrop" aria-hidden="true"></div>
+    <div class="side" id="side">
+      <div class="side-head">
+        <a class="brand" href="/">
+          <img src="/static/favicon.svg" alt="" width="28" height="28">
+          <span>Golden Vole</span>
+        </a>
+        <button class="side-btn side-collapse" type="button" data-side-collapse aria-controls="side" aria-expanded="true" aria-label="Collapse menu" title="Collapse menu"><span class="side-panel" aria-hidden="true"></span></button>
+        <button class="side-btn side-close" type="button" data-side-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#x"></use></svg></button>
+      </div>
+      <nav class="side-nav" aria-label="Main" hx-boost="true" hx-swap="innerHTML transition:true">
+        <div class="side-section">
+          <ul class="side-list">
+            <li><a class="side-link" href="/" title="Dashboard"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#pulse"></use></svg><span class="side-label">Dashboard</span></a></li>
+            <li><a class="side-link" href="/status-pages" title="Status pages"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#globe"></use></svg><span class="side-label">Status pages</span></a></li>
+            <li><a class="side-link" href="/maintenance" title="Maintenance"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#wrench"></use></svg><span class="side-label">Maintenance</span></a></li>
+          </ul>
+        </div>
+        <div class="side-section">
+          <h2 class="side-heading" id="side-h2">Settings</h2>
+          <ul class="side-list" aria-labelledby="side-h2">
+            <li><a class="side-link" href="/settings/general" title="General"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#sliders"></use></svg><span class="side-label">General</span></a></li>
+            <li><a class="side-link" href="/settings/notifications" title="Notifications"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#bell"></use></svg><span class="side-label">Notifications</span></a></li>
+            <li><a class="side-link" href="/settings/security" title="Security"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#shield"></use></svg><span class="side-label">Security</span></a></li>
+            <li><a class="side-link" href="/settings/tokens" title="API tokens"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#key"></use></svg><span class="side-label">API tokens</span></a></li>
+            <li><a class="side-link" href="/settings/users" title="Users" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#users"></use></svg><span class="side-label">Users</span></a></li>
+            <li><a class="side-link" href="/settings/agents" title="Remote agents"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#server"></use></svg><span class="side-label">Remote agents</span></a></li>
+            <li><a class="side-link" href="/settings/integrations" title="Integrations"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#plug"></use></svg><span class="side-label">Integrations</span></a></li>
+            <li><a class="side-link" href="/settings/browsers" title="Remote browsers"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#browser"></use></svg><span class="side-label">Remote browsers</span></a></li>
+            <li><a class="side-link" href="/settings/backup" title="Backup"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#archive"></use></svg><span class="side-label">Backup</span></a></li>
+          </ul>
+        </div>
       </nav>
-
-      <div class="topbar-end">
-        <button class="user-button" type="button" popovertarget="user-menu" aria-label="Account and appearance">
+      <div class="side-foot">
+        <button class="side-account" type="button" popovertarget="user-menu" title="Account and appearance">
+          <span class="vh">Account and appearance: </span>
           <span class="avatar" aria-hidden="true">A</span>
+          <span class="side-account-text">
+            <span class="side-account-name">admin</span>
+            <span class="side-account-meta">Admin</span>
+          </span>
+          <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#chevron-up-down"></use></svg>
         </button>
         <div class="menu" id="user-menu" popover>
           <div class="user-card">
@@ -77,31 +112,17 @@ content-type: text/html; charset=utf-8
         </div>
       </div>
     </div>
-  </header>
+    <div class="side-body">
 
   <main id="main" class="main container " tabindex="-1">
     
-<div class="settings">
-  <aside class="settings-side">
-    <p class="settings-heading" aria-hidden="true">Settings</p>
-    <nav class="settings-nav" aria-label="Settings" hx-boost="true" hx-swap="innerHTML transition:true">
-      <a class="settings-link" href="/settings/general"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#sliders"></use></svg>General</a>
-      <a class="settings-link" href="/settings/notifications"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#bell"></use></svg>Notifications</a>
-      <a class="settings-link" href="/settings/users" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#users"></use></svg>Users</a>
-      <a class="settings-link" href="/settings/security"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#shield"></use></svg>Security</a>
-      <a class="settings-link" href="/settings/tokens"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#key"></use></svg>API tokens</a>
-      <a class="settings-link" href="/settings/agents"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#server"></use></svg>Remote agents</a>
-      <a class="settings-link" href="/settings/integrations"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#plug"></use></svg>Integrations</a>
-      <a class="settings-link" href="/settings/browsers"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#browser"></use></svg>Remote browsers</a>
-      <a class="settings-link" href="/settings/backup"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#archive"></use></svg>Backup</a>
-    </nav>
-  </aside>
+<div class="settings settings-flat">
   <div class="settings-content" id="settings-content">
     
 <header class="page-head">
   <div class="page-head-row">
     <div class="page-head-text">
-      <h1 class="page-title">Users</h1>
+      <h1 class="page-title page-title-icon"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#users"></use></svg><span>Users</span></h1>
       <p class="page-sub">Who can sign in, and what they can change.</p>
     </div>
     <div class="page-actions">
@@ -210,12 +231,8 @@ content-type: text/html; charset=utf-8
     Vigilant Vole <a href="https://github.com/Ferdinand99/Vigilant-Vole/releases/tag/v<VERSION>"><VERSION></a>
   </footer>
 
-  <nav class="tabbar" aria-label="Main" hx-boost="true" hx-swap="innerHTML transition:true">
-    <a class="tabbar-item" href="/"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#pulse"></use></svg><span>Dashboard</span></a>
-    <a class="tabbar-item" href="/status-pages"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#globe"></use></svg><span>Status</span></a>
-    <a class="tabbar-item" href="/maintenance"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#wrench"></use></svg><span>Maintenance</span></a>
-    <a class="tabbar-item" href="/settings" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#gear"></use></svg><span>Settings</span></a>
-  </nav>
+  </div>
+  </div>
 
   <div class="toaster" id="toaster" aria-live="polite">
   </div>

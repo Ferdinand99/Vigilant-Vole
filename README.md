@@ -17,7 +17,7 @@ Single binary. Single Docker container. One volume. Inspired by [Uptime Kuma](ht
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/dashboard-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/screenshots/dashboard-light.png">
-  <img src="assets/screenshots/dashboard-dark.png" alt="Vigilant Vole dashboard with live monitor status, heartbeat bars and uptime" width="800">
+  <img src="assets/screenshots/dashboard-dark.png" alt="Vigilant Vole dashboard with the side menu, live monitor status, heartbeat bars and uptime" width="800">
 </picture>
 
 </div>
@@ -88,7 +88,7 @@ Single binary. Single Docker container. One volume. Inspired by [Uptime Kuma](ht
 
 <table>
   <tr>
-    <td width="66%"><img src="assets/screenshots/monitor-dark.png" alt="Monitor detail with uptime tiles, 24-hour response-time chart, 90-day uptime bar, events and TLS certificate"></td>
+    <td width="66%"><img src="assets/screenshots/monitor-dark.png" alt="Monitor detail with uptime tiles, 24-hour response-time chart, 90-day uptime bar, events and configuration"></td>
     <td width="34%"><img src="assets/screenshots/mobile-dark.png" alt="Dashboard on a phone"></td>
   </tr>
   <tr>

@@ -2,7 +2,7 @@
 {% import "kit/macros.html" as m %}
 
 {% block content %}
-{% call m::page_header(tr("dashboard.tags"), tr("tags.sub"), "/", tr("nav.dashboard")) %}
+{% call m::page_header(tr("dashboard.tags"), tr("tags.sub"), "/", tr("nav.dashboard"), "tag") %}
   {%- if ctx.can_edit() %}
   <button type="button" class="btn btn-primary" data-sheet-open="#new-tag" commandfor="new-tag" command="show-modal">{{ m::icon("plus") }}<span>{{ tr("form.new_tag") }}</span></button>
   {%- endif %}

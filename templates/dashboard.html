@@ -7,7 +7,7 @@
 </div>
 
 {%- if data.total_all > 0 %}
-<form id="dash-filters" class="stack-sm" method="get" action="/" role="search" aria-label="{{ tr("dashboard.filter_aria") }}"
+<form id="dash-filters" class="stack-sm bar-card" method="get" action="/" role="search" aria-label="{{ tr("dashboard.filter_aria") }}"
   hx-get="/" hx-target="#dash-results" hx-swap="innerHTML" hx-push-url="true" hx-trigger="change, submit"
   hx-include="#dash-results [name=collapsed], #dash-results [name=select]" data-no-progress>
   <label class="search">{{ m::icon("search") }}<input id="dash-q" type="search" name="q" value="{{ data.query.q }}"

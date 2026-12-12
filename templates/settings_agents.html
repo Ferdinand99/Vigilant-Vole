@@ -2,7 +2,7 @@
 {% import "kit/macros.html" as m %}
 
 {% block settings_content %}
-{% call m::page_header(tr("nav.agents"), tr("agents.sub")) %}
+{% call m::page_header(tr("nav.agents"), tr("agents.sub"), "", "", "server") %}
   <button type="button" class="btn btn-primary" data-sheet-open="#new-agent" commandfor="new-agent" command="show-modal">{{ m::icon("plus") }}<span>{{ tr("agents.new") }}</span></button>
 {% endcall %}
 

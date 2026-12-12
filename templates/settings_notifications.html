@@ -2,7 +2,7 @@
 {% import "kit/macros.html" as m %}
 
 {% block settings_content %}
-{% call m::page_header(tr("nav.notifications"), tr("notif.sub")) %}
+{% call m::page_header(tr("nav.notifications"), tr("notif.sub"), "", "", "bell") %}
   <a class="btn btn-secondary" href="/settings/notifications/boards">{{ m::icon("megaphone") }}<span>{{ tr("live.title") }}</span></a>
   {%- if can_edit %}
   <button type="button" class="btn btn-primary" data-sheet-open="#add-channel" commandfor="add-channel" command="show-modal"

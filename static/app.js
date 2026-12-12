@@ -1371,7 +1371,11 @@
     var lastY = e.clientY;
     if (item._vvSpring) item._vvSpring.stop();
     if (item._vvLift) item._vvLift.stop();
-    capture(handle, e.pointerId);
+    /* The gesture is followed on the document, filtered by pointer: moving the
+       item in the DOM (reposition) drops the handle's pointer capture, and a
+       release away from the handle must still end the drag. */
+    var pid = e.pointerId;
+    capture(handle, pid);
     item.classList.add("is-dragging");
     root.classList.add("is-sorting");
     hideTip();
@@ -1422,6 +1426,7 @@
         }
       });
       list = target;
+      capture(handle, pid); /* the move released it; touch keeps its scroll lock */
       /* keep the item glued under the finger after its layout slot moved */
       layoutTop = layoutTopOf(item);
       ty = y - grab - layoutTop;
@@ -1444,6 +1449,7 @@
     }
     scrollRaf = requestAnimationFrame(autoscroll);
     function move(ev) {
+      if (ev.pointerId !== pid) return;
       lastY = ev.clientY;
       vt.add(ev.clientY);
       if (Math.abs(ev.clientY - e.clientY) > 3) moved = true;
@@ -1451,11 +1457,12 @@
       render();
       reposition(ev.clientY);
     }
-    function up() {
+    function up(ev) {
+      if (ev && ev.pointerId !== pid) return;
       cancelAnimationFrame(scrollRaf);
-      handle.removeEventListener("pointermove", move);
-      handle.removeEventListener("pointerup", up);
-      handle.removeEventListener("pointercancel", up);
+      d.removeEventListener("pointermove", move);
+      d.removeEventListener("pointerup", up);
+      d.removeEventListener("pointercancel", up);
       root.classList.remove("is-sorting");
       if (item._vvLift) item._vvLift.stop();
       var fromLift = lift;
@@ -1495,9 +1502,9 @@
         );
       }
     }
-    handle.addEventListener("pointermove", move);
-    handle.addEventListener("pointerup", up);
-    handle.addEventListener("pointercancel", up);
+    d.addEventListener("pointermove", move);
+    d.addEventListener("pointerup", up);
+    d.addEventListener("pointercancel", up);
   }
   function keySort(e, handle) {
     if (!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;

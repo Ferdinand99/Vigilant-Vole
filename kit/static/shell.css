@@ -10,7 +10,8 @@
    2. The menu: head, switch, entries, foot
    3. Rail (folded menu, wide screens)
    4. Phones: top bar and drawer
-   5. Preferences
+   5. The pages beside the menu: titles, bars
+   6. Preferences
    ========================================================================== */
 
 :root {
@@ -426,7 +427,81 @@
   }
 }
 
-/* 5. Preferences --------------------------------------------------------- */
+/* 5. The pages beside the menu -------------------------------------------- */
+/* The title with the picture of its menu entry (the `icon` of the page_header
+   macro, shown only by products that use this shell). */
+.has-side .page-title {
+  font-size: 1.625rem;
+  letter-spacing: -0.02em;
+}
+.page-title-icon {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.page-title-icon > .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--brand);
+}
+.page-title-icon > span {
+  min-width: 0;
+}
+
+/* A bar of controls above a list (search, filters) in one card. */
+.has-side .bar-card {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+.has-side .bar-card > .search {
+  flex: 1 1 16rem;
+}
+.has-side .bar-card > .chips {
+  flex: 0 1 auto;
+}
+.has-side .bar-card > .chips-scroll {
+  flex-wrap: wrap;
+  margin-inline: 0;
+  padding-inline: 0;
+  overflow: visible;
+}
+
+/* The counters of a page (the dashboard, a monitor) are narrower beside the
+   menu: let six fit in a row. Phones keep the design system's two columns. */
+@media (min-width: 721px) {
+  .has-side .stats {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .has-side .page-title {
+    font-size: 1.375rem;
+  }
+  .has-side .bar-card {
+    padding: var(--sp-3);
+  }
+  .has-side .bar-card > .search,
+  .has-side .bar-card > .chips {
+    flex: 1 1 100%;
+  }
+  .has-side .bar-card > .chips-scroll {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--sp-3));
+    padding-inline: var(--sp-3);
+    overflow-x: auto;
+  }
+}
+
+/* 6. Preferences --------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .side[data-open] {
     animation: none;

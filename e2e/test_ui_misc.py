@@ -9,7 +9,7 @@ from playwright.sync_api import APIRequestContext, Page, expect
 
 from conftest import App, ContextFactory
 from fixture_servers import HttpTarget
-from helpers import check_now, create_monitor_http, create_user_http, ui_login
+from helpers import account_button, check_now, create_monitor_http, create_user_http, ui_login
 
 
 def test_config_export_then_import_preview_is_unchanged(
@@ -50,14 +50,14 @@ def test_norwegian_user_language_and_public_page(
     page = new_context().new_page()
     page.goto("/login")
     ui_login(page, "nora", password)
-    expect(page.locator(".topnav").get_by_role("link", name="Dashboard")).to_be_visible()
+    expect(page.locator(".side-nav").get_by_role("link", name="Dashboard")).to_be_visible()
 
     page.goto("/settings/security")
     page.get_by_label("Language").select_option("nb")
     page.get_by_role("button", name="Save profile").click()
     expect(page.locator("html")).to_have_attribute("lang", "nb")
     page.goto("/")
-    expect(page.locator(".topnav").get_by_role("link", name="Oversikt")).to_be_visible()
+    expect(page.locator(".side-nav").get_by_role("link", name="Oversikt")).to_be_visible()
     expect(page.get_by_role("heading", level=1)).not_to_have_text("Monitors")
 
     # Other users keep their own language.
@@ -95,13 +95,17 @@ def test_phone_layout(app: App, new_context: ContextFactory, admin_state, admin_
 
     page.goto("/")
     expect(page.get_by_role("heading", name="Monitors", level=1)).to_be_visible()
-    tabbar = page.locator("nav.tabbar")
-    expect(tabbar).to_be_visible()
-    expect(page.locator(".topnav")).to_be_hidden()
+    # The menu is a drawer on a phone: closed until the bar's button opens it.
+    drawer = page.locator("#side")
+    expect(page.locator(".side-top")).to_be_visible()
+    expect(drawer).to_be_hidden()
     assert_no_horizontal_scroll(page)
 
-    tabbar.get_by_role("link", name="Status").click()
+    page.get_by_role("button", name="Open menu").click()
+    expect(drawer).to_be_visible()
+    drawer.get_by_role("link", name="Status pages").click()
     expect(page).to_have_url(app.url("/status-pages"))
+    expect(drawer).to_be_hidden()
     assert_no_horizontal_scroll(page)
 
     page.goto("/monitors/new")
@@ -127,13 +131,13 @@ def test_phone_layout(app: App, new_context: ContextFactory, admin_state, admin_
 def test_theme_choice_persists(new_context: ContextFactory, admin_state) -> None:
     page = new_context(storage_state=admin_state, color_scheme="light").new_page()
     page.goto("/")
-    page.get_by_role("button", name="Account and appearance").click()
+    account_button(page).click()
     page.locator("label").filter(has=page.locator('input[data-theme-set="dark"]')).click()
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
     page.reload()
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
     bg = page.evaluate("getComputedStyle(document.body).backgroundColor")
-    page.get_by_role("button", name="Account and appearance").click()
+    account_button(page).click()
     page.locator("label").filter(has=page.locator('input[data-theme-set="light"]')).click()
     expect(page.locator("html")).to_have_attribute("data-theme", "light")
     assert page.evaluate("getComputedStyle(document.body).backgroundColor") != bg

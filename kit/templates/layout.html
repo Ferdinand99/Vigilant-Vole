@@ -77,6 +77,7 @@
       {%- if let Some(u) = ctx.user %}
       <div class="side-foot">
         <button class="side-account" type="button" popovertarget="user-menu" title="{{ tr("nav.account_menu") }}">
+          <span class="vh">{{ tr("nav.account_menu") }}: </span>
           {{ m::avatar(&u.initials) }}
           <span class="side-account-text">
             <span class="side-account-name">{{ u.display_name }}</span>

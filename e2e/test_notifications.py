@@ -81,7 +81,7 @@ def test_add_channel_sheet_keeps_its_footer_after_tab_navigation(app: App, admin
     dropped it, leaving the sheet without any buttons."""
     page = admin_page
     page.goto("/settings")
-    page.locator('.settings-nav a[href="/settings/notifications"]').click()
+    page.locator('.side-nav a[href="/settings/notifications"]').click()
     expect(page).to_have_url(re.compile(r"/settings/notifications$"))
 
     page.get_by_role("button", name="Add channel").first.click()
