@@ -76,6 +76,7 @@ content-type: text/html; charset=utf-8
       </nav>
       <div class="side-foot">
         <button class="side-account" type="button" popovertarget="user-menu" title="الحساب والمظهر">
+          <span class="vh">الحساب والمظهر: </span>
           <span class="avatar" aria-hidden="true">A</span>
           <span class="side-account-text">
             <span class="side-account-name">admin</span>
@@ -135,7 +136,7 @@ content-type: text/html; charset=utf-8
       <div class="field">
   <label class="label" for="f-site_name">اسم الموقع</label>
   <input id="f-site_name" name="site_name" type="text" value="Golden Vole" placeholder="Vigilant Vole…" autocomplete="off" aria-describedby="f-site_name-help">
-  <p class="help" id="f-site_name-help">يظهر في الشريط العلوي وعناوين الصفحات والإشعارات.</p>
+  <p class="help" id="f-site_name-help">يظهر بجانب الشعار وعناوين الصفحات والإشعارات.</p>
 </div>
       <div class="field">
   <label class="label" for="f-base_url">العنوان العام</label>

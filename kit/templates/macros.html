@@ -31,7 +31,8 @@
 {%- endmacro %}
 
 {#- Page header. Actions go in the call body (may be empty). `icon` (a name from
-    icons.svg) is shown beside the title by products that use the side-menu shell. -#}
+    icons.svg) is shown beside the title by products that use the side-menu shell;
+    use it on signed-in pages only (the shell, and the CSS that sizes the icon, are theirs). -#}
 {% macro page_header(title, subtitle = "", back_href = "", back_label = "", icon = "") -%}
 <header class="page-head">
   {%- if !back_href.is_empty() %}

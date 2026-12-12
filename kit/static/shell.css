@@ -475,9 +475,11 @@
 }
 
 /* The counters of a page (the dashboard, a monitor) are narrower beside the
-   menu: let six fit in a row. */
-.has-side .stats {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+   menu: let six fit in a row. Phones keep the design system's two columns. */
+@media (min-width: 721px) {
+  .has-side .stats {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  }
 }
 
 @media (max-width: 720px) {

@@ -101,7 +101,7 @@ def ui_login(page: Page, username: str, password: str) -> None:
 
 def account_button(page: Page) -> Locator:
     """The button that opens the account menu: the foot of the side menu."""
-    return page.locator("button.side-account")
+    return page.get_by_role("button", name=re.compile("Account and appearance"))
 
 
 def ui_logout(page: Page) -> None:

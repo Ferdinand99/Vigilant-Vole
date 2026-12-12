@@ -76,6 +76,7 @@ content-type: text/html; charset=utf-8
       </nav>
       <div class="side-foot">
         <button class="side-account" type="button" popovertarget="user-menu" title="Account and appearance">
+          <span class="vh">Account and appearance: </span>
           <span class="avatar" aria-hidden="true">A</span>
           <span class="side-account-text">
             <span class="side-account-name">admin</span>
@@ -135,7 +136,7 @@ content-type: text/html; charset=utf-8
       <div class="field">
   <label class="label" for="f-site_name">Site name</label>
   <input id="f-site_name" name="site_name" type="text" value="Golden Vole" placeholder="Vigilant Vole…" autocomplete="off" aria-describedby="f-site_name-help">
-  <p class="help" id="f-site_name-help">Shown in the top bar, page titles and notifications.</p>
+  <p class="help" id="f-site_name-help">Shown beside the logo, in page titles and notifications.</p>
 </div>
       <div class="field">
   <label class="label" for="f-base_url">Public URL</label>

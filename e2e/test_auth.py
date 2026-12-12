@@ -17,7 +17,7 @@ def log_in(page: Page, username: str, password: str) -> None:
 
 
 def log_out(page: Page) -> None:
-    page.locator("button.side-account").click()
+    page.get_by_role("button", name=re.compile("Account and appearance")).click()
     page.get_by_role("button", name="Log out").click()
     expect(page).to_have_url(re.compile(r"/login$"))
 

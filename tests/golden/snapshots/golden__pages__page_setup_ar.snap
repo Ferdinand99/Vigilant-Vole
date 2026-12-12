@@ -59,7 +59,7 @@ content-type: text/html; charset=utf-8
   <div class="field">
   <label class="label" for="f-site_name">اسم الموقع</label>
   <input id="f-site_name" name="site_name" type="text" value="Vigilant Vole" placeholder="حالة Acme…" autocomplete="off" aria-describedby="f-site_name-help">
-  <p class="help" id="f-site_name-help">يظهر في الشريط العلوي وفي الإشعارات.</p>
+  <p class="help" id="f-site_name-help">يظهر بجانب الشعار وفي الإشعارات.</p>
 </div>
 
   <input type="hidden" name="timezone" value="UTC" data-detect-timezone>

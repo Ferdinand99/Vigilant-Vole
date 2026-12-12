@@ -158,9 +158,7 @@ impl KitFeatures {
         sign_in_codes: false,
         shell: Shell::TopBar,
     };
-}
 
-impl KitFeatures {
     /// Whether the signed-in pages use the side menu ([`Shell::Sidebar`]).
     pub fn sidebar(&self) -> bool {
         matches!(self.shell, Shell::Sidebar(_))
