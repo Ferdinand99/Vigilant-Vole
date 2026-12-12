@@ -158,7 +158,7 @@ password = "비밀번호"
 password_help = "10자 이상이며 사용자 이름을 포함할 수 없어요. 관련 없는 단어 몇 개를 이어 쓰면 좋아요."
 confirm = "비밀번호 확인"
 site_name = "사이트 이름"
-site_name_help = "로고 옆와 알림에 표시돼요."
+site_name_help = "로고 옆과 알림에 표시돼요."
 tz_before = "표시 시간대:"
 submit = "계정 만들기"
 
