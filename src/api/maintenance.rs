@@ -56,7 +56,7 @@ pub fn describe_schedule(w: &MaintenanceWindow) -> String {
             let fmt = |s: &Option<String>| {
                 s.as_deref()
                     .and_then(maintenance::parse_db_ts)
-                    .map(|t| crate::i18n::fmt_short_datetime(&t.to_zoned(tz.clone())))
+                    .map(|t| crate::i18n::fmt_short_datetime(&t.to_zoned_datetime(tz.clone())))
                     .unwrap_or_else(|| "?".into())
             };
             format!("{} – {} ({tz_name})", fmt(&w.start_at), fmt(&w.end_at))
@@ -69,7 +69,7 @@ pub fn describe_schedule(w: &MaintenanceWindow) -> String {
                 .start_at
                 .as_deref()
                 .and_then(maintenance::parse_db_ts)
-                .map(|t| crate::i18n::fmt_date(t.to_zoned(tz.clone()).date()))
+                .map(|t| crate::i18n::fmt_date(t.to_zoned_datetime(tz.clone()).date()))
                 .unwrap_or_else(|| "?".into());
             crate::i18n::tf(
                 "mw.desc_interval",
@@ -362,11 +362,11 @@ struct WindowInput {
 fn date_start(date: &str, tz: &TimeZone, add_days: i64) -> Option<Timestamp> {
     let d: jiff::civil::Date = date.trim().parse().ok()?;
     let d = d.checked_add(jiff::Span::new().days(add_days)).ok()?;
-    d.to_zoned(tz.clone()).ok().map(|z| z.timestamp())
+    d.to_zoned_datetime(tz.clone()).ok().map(|z| z.timestamp())
 }
 
 fn local_date(ts: Timestamp, tz: &TimeZone, add_days: i64) -> String {
-    let d = ts.to_zoned(tz.clone()).date();
+    let d = ts.to_zoned_datetime(tz.clone()).date();
     d.checked_add(jiff::Span::new().days(add_days))
         .map(|d| d.to_string())
         .unwrap_or_default()
@@ -569,8 +569,8 @@ fn next_runs(w: &MaintenanceWindow, tz: &TimeZone) -> Vec<String> {
         };
         out.push(format!(
             "{} → {}",
-            crate::i18n::fmt_short_datetime(&start.to_zoned(tz.clone())),
-            crate::i18n::fmt_short_datetime(&end.to_zoned(tz.clone()))
+            crate::i18n::fmt_short_datetime(&start.to_zoned_datetime(tz.clone())),
+            crate::i18n::fmt_short_datetime(&end.to_zoned_datetime(tz.clone()))
         ));
         after = end;
     }
@@ -732,10 +732,10 @@ async fn new_form(
     let tz = super::public_status::site_tz(&settings.timezone);
     let now = Timestamp::now();
     // Suggest tonight 22:00–23:00 local time.
-    let today = now.to_zoned(tz.clone()).date();
+    let today = now.to_zoned_datetime(tz.clone()).date();
     let start = today
         .at(22, 0, 0, 0)
-        .to_zoned(tz.clone())
+        .to_zoned_datetime(tz.clone())
         .map(|z| z.timestamp())
         .unwrap_or(now);
     let form = WindowForm {

@@ -194,7 +194,7 @@ fn mark_visitor(
 
 fn utc_today() -> jiff::civil::Date {
     jiff::Timestamp::now()
-        .to_zoned(jiff::tz::TimeZone::UTC)
+        .to_zoned_datetime(jiff::tz::TimeZone::UTC)
         .date()
 }
 

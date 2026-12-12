@@ -9,7 +9,7 @@
 //! Norsk bokmål: `1234`, `12 345`, `99,95 %`, `19. okt. 2026, 14:05`
 //! (non-breaking spaces where a line break would split a value from its unit).
 
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use jiff::civil::Date;
 
 use super::{Lang, current, interpolate, lookup};
@@ -313,7 +313,7 @@ pub fn fmt_date(date: Date) -> String {
 }
 
 /// "Oct 3, 14:05" / "3. okt., 14:05"
-pub fn fmt_short_datetime_in(lang: Lang, z: &Zoned) -> String {
+pub fn fmt_short_datetime_in(lang: Lang, z: &ZonedDateTime) -> String {
     pattern(
         lang,
         "short_datetime",
@@ -324,12 +324,12 @@ pub fn fmt_short_datetime_in(lang: Lang, z: &Zoned) -> String {
     )
 }
 
-pub fn fmt_short_datetime(z: &Zoned) -> String {
+pub fn fmt_short_datetime(z: &ZonedDateTime) -> String {
     fmt_short_datetime_in(current(), z)
 }
 
 /// "Oct 3, 2026, 14:05" / "3. okt. 2026, 14:05"
-pub fn fmt_datetime_in(lang: Lang, z: &Zoned) -> String {
+pub fn fmt_datetime_in(lang: Lang, z: &ZonedDateTime) -> String {
     pattern(
         lang,
         "datetime",
@@ -340,7 +340,7 @@ pub fn fmt_datetime_in(lang: Lang, z: &Zoned) -> String {
     )
 }
 
-pub fn fmt_datetime(z: &Zoned) -> String {
+pub fn fmt_datetime(z: &ZonedDateTime) -> String {
     fmt_datetime_in(current(), z)
 }
 

@@ -479,7 +479,7 @@ pub fn fmt_local(utc: &str, tz: &TimeZone) -> String {
 }
 
 pub fn fmt_ts(ts: Timestamp, tz: &TimeZone) -> String {
-    let z = ts.to_zoned(tz.clone());
+    let z = ts.to_zoned_datetime(tz.clone());
     format!(
         "{} {}",
         crate::i18n::fmt_short_datetime(&z),
@@ -862,7 +862,7 @@ pub(crate) fn load_view_data(
     let mut buckets: Vec<(jiff::civil::Date, HistoryDay)> = Vec::new();
     let mut bucket = |ts_text: &str| -> Option<usize> {
         let ts = maintenance::parse_db_ts(ts_text)?;
-        let date = ts.to_zoned(tz.clone()).date();
+        let date = ts.to_zoned_datetime(tz.clone()).date();
         if let Some(i) = buckets.iter().position(|(d, _)| *d == date) {
             return Some(i);
         }
@@ -892,7 +892,9 @@ pub(crate) fn load_view_data(
             .map(|t| {
                 crate::i18n::local_digits(
                     crate::i18n::current(),
-                    t.to_zoned(tz.clone()).strftime("%H:%M").to_string(),
+                    t.to_zoned_datetime(tz.clone())
+                        .strftime("%H:%M")
+                        .to_string(),
                 )
             })
             .unwrap_or_default();

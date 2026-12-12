@@ -232,7 +232,7 @@ fn occurrence_on(s: &Schedule, date: Date) -> Option<(Timestamp, Timestamp)> {
     let to = s.time_to?;
     let start = date
         .to_datetime(from)
-        .to_zoned(s.tz.clone())
+        .to_zoned_datetime(s.tz.clone())
         .ok()?
         .timestamp();
     let end_date = if to > from {
@@ -242,7 +242,7 @@ fn occurrence_on(s: &Schedule, date: Date) -> Option<(Timestamp, Timestamp)> {
     };
     let end = end_date
         .to_datetime(to)
-        .to_zoned(s.tz.clone())
+        .to_zoned_datetime(s.tz.clone())
         .ok()?
         .timestamp();
     Some((start, end))
@@ -255,7 +255,7 @@ fn day_matches(s: &Schedule, date: Date) -> bool {
         Strategy::Daily => true,
         Strategy::Weekly => s.weekdays.contains(&date.weekday().to_monday_one_offset()),
         Strategy::Interval => {
-            let Some(anchor) = s.start_at.map(|a| a.to_zoned(s.tz.clone()).date()) else {
+            let Some(anchor) = s.start_at.map(|a| a.to_zoned_datetime(s.tz.clone()).date()) else {
                 return false;
             };
             // Whole days between the two local dates.
@@ -299,7 +299,7 @@ fn starts_on<'a>(
             return None;
         }
         count_conversion();
-        let start = local.to_zoned(s.tz.clone()).ok()?.timestamp();
+        let start = local.to_zoned_datetime(s.tz.clone()).ok()?.timestamp();
         let end = start.checked_add(duration).ok()?;
         Some((start, end))
     }))
@@ -339,12 +339,12 @@ pub fn next_occurrence(s: &Schedule, now: Timestamp) -> Option<(Timestamp, Times
             // Occurrences must start before `end_at`: none starts on a later
             // local date, so the search stops there instead of looking years
             // ahead for a window that is over.
-            let last_date = s.end_at.map(|b| b.to_zoned(s.tz.clone()).date());
-            let now_local = now.to_zoned(s.tz.clone()).datetime();
+            let last_date = s.end_at.map(|b| b.to_zoned_datetime(s.tz.clone()).date());
+            let now_local = now.to_zoned_datetime(s.tz.clone()).datetime();
             // Begin early enough that an occurrence that started before `now`
             // (an overnight window, a long cron window) is still found.
             let mut date = from
-                .to_zoned(s.tz.clone())
+                .to_zoned_datetime(s.tz.clone())
                 .date()
                 .checked_sub(jiff::Span::new().days(back_days))
                 .ok()?;
@@ -479,7 +479,9 @@ pub fn parse_db_ts(s: &str) -> Option<Timestamp> {
         return Some(ts);
     }
     let dt: jiff::civil::DateTime = s.parse().ok()?;
-    dt.to_zoned(TimeZone::UTC).ok().map(|z| z.timestamp())
+    dt.to_zoned_datetime(TimeZone::UTC)
+        .ok()
+        .map(|z| z.timestamp())
 }
 
 /// Instant → DB UTC text.
@@ -495,12 +497,12 @@ pub fn parse_local_datetime(s: &str, tz: &TimeZone) -> Option<Timestamp> {
         return None;
     }
     let dt: jiff::civil::DateTime = s.replacen(' ', "T", 1).parse().ok()?;
-    dt.to_zoned(tz.clone()).ok().map(|z| z.timestamp())
+    dt.to_zoned_datetime(tz.clone()).ok().map(|z| z.timestamp())
 }
 
 /// Instant → `YYYY-MM-DDTHH:MM` in `tz`, for `datetime-local` inputs.
 pub fn fmt_local_input(ts: Timestamp, tz: &TimeZone) -> String {
-    ts.to_zoned(tz.clone())
+    ts.to_zoned_datetime(tz.clone())
         .strftime("%Y-%m-%dT%H:%M")
         .to_string()
 }
