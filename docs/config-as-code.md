@@ -420,7 +420,7 @@ monitors:
 
   - name: Home NAS
     monitor_type: tcp
-    target: 10.0.3.7:445
+    target: 192.168.1.7:445
     check_from: Home                 # the agent named "Home" checks it, not this server
 
   - name: Nightly backup

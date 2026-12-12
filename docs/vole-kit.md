@@ -1227,7 +1227,7 @@ fallback.
   (`webauthn::RelyingParty::from_public_url`). It must be HTTPS with a
   domain name, or `http://localhost`. Without such a URL the pages offer no
   passkeys, and Security says "Passkeys need this site’s public URL over
-  HTTPS."; on another origin (`http://10.0.3.26:3001`) `static/passkeys.js`
+  HTTPS."; on another origin (`http://192.168.1.20:3001`) `static/passkeys.js`
   keeps the buttons hidden and Security says "Passkeys work at <public URL>
   over HTTPS.". The check is the browser's own origin, so reverse proxies
   need nothing; the sign-in throttles use the client address as

@@ -3135,7 +3135,7 @@ async fn check_from_agent_id_is_read_and_written() {
             Method::POST,
             "/api/v1/monitors",
             &h.editor,
-            Some(json!({"name": "NAS", "monitor_type": "tcp", "target": "10.0.3.7:445", "check_from_agent_id": agent})),
+            Some(json!({"name": "NAS", "monitor_type": "tcp", "target": "192.168.1.7:445", "check_from_agent_id": agent})),
         )
         .await;
     assert_eq!(status, StatusCode::CREATED, "{created}");

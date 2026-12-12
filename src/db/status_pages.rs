@@ -819,7 +819,7 @@ mod tests {
         assert!(normalize_domain("a..b").is_err());
         assert!(normalize_domain("exa mple.com").is_err());
         assert!(normalize_domain("under_score.example.com").is_err());
-        assert!(normalize_domain("10.0.0.1").is_err());
+        assert!(normalize_domain("10.1.2.1").is_err());
         assert!(normalize_domain(&format!("{}.com", "a".repeat(64))).is_err());
     }
 

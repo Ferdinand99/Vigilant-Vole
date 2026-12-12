@@ -829,7 +829,7 @@ mod tests {
         // Never an address, `localhost` or a name without a dot.
         for host in [
             "127.0.0.1",
-            "10.0.0.5",
+            "10.1.2.5",
             "[::1]",
             "localhost",
             "localhost.",
@@ -950,7 +950,7 @@ mod network_tests {
         let addr = |s: &str| -> SocketAddr { s.parse().unwrap() };
         for bad in [
             vec![addr("127.0.0.1:443")],
-            vec![addr("10.0.0.5:443")],
+            vec![addr("10.1.2.5:443")],
             vec![addr("169.254.169.254:443")],
             vec![addr("[::1]:443")],
             vec![addr("[::ffff:127.0.0.1]:443")],

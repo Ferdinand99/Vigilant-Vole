@@ -281,7 +281,7 @@ mod tests {
           "monitorList": [
             {"id": 1, "name": "CS2", "type": "gamedig", "game": "counterstrike2", "hostname": "cs.example.com", "port": 27015, "gamedigGivenPortOnly": true},
             {"id": 2, "name": "TF2 v4", "type": "gamedig", "game": "tf2", "hostname": "tf.example.com", "port": 27016, "gamedigGivenPortOnly": false},
-            {"id": 3, "name": "Forest", "type": "gamedig", "game": "forrest", "hostname": "10.0.0.2", "port": 27015, "gamedigGivenPortOnly": 0},
+            {"id": 3, "name": "Forest", "type": "gamedig", "game": "forrest", "hostname": "10.1.2.2", "port": 27015, "gamedigGivenPortOnly": 0},
             {"id": 4, "name": "ARK", "type": "gamedig", "game": "arkse", "hostname": "ark.lan", "port": 7777, "gamedigGivenPortOnly": false},
             {"id": 5, "name": "MC", "type": "gamedig", "game": "minecraft", "hostname": "mc.example.com", "port": 25565},
             {"id": 6, "name": "MC custom", "type": "gamedig", "game": "minecraft", "hostname": "mc.example.com", "port": 25570},
@@ -308,7 +308,7 @@ mod tests {
         for (name, kind, target) in [
             ("CS2", "steam", "cs.example.com:27015"),
             ("TF2 v4", "steam", "tf.example.com:27016"),
-            ("Forest", "steam", "10.0.0.2:27016"),
+            ("Forest", "steam", "10.1.2.2:27016"),
             ("ARK", "steam", "ark.lan:27015"),
             ("MC", "game_server", "minecraft://mc.example.com"),
             (

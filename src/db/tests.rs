@@ -43,7 +43,7 @@ fn legacy_db() -> Connection {
          INSERT INTO monitors (id, name, monitor_type, target, interval_seconds, timeout_seconds, retries, active, created_at)
              VALUES (1, 'Site', 'http', 'https://example.com', 30, 5, 2, 1, '2025-01-03 00:00:00'),
                     (2, 'DB', 'tcp', 'db:5432', 60, 10, 0, 0, '2025-01-04 00:00:00'),
-                    (3, 'Router', 'ping', '10.0.0.1', 120, 3, 1, 1, '2025-01-05 00:00:00');
+                    (3, 'Router', 'ping', '10.1.2.1', 120, 3, 1, 1, '2025-01-05 00:00:00');
          INSERT INTO heartbeats (id, monitor_id, status, response_time_ms, message, checked_at)
              VALUES (1, 1, 'up', 120, NULL, '2025-02-01 00:00:00'),
                     (2, 1, 'down', NULL, 'timed out', '2025-02-01 00:01:00'),

@@ -878,7 +878,7 @@ async fn a_name_that_resolves_to_a_private_address_is_refused_before_any_request
     for answers in [
         // Loopback, private, link-local and metadata addresses.
         vec![addr],
-        vec!["10.0.0.5:80".parse().unwrap()],
+        vec!["10.1.2.5:80".parse().unwrap()],
         vec!["169.254.169.254:80".parse().unwrap()],
         vec!["[::1]:80".parse().unwrap()],
         // One public answer does not excuse a private one.

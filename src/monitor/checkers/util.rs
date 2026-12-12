@@ -353,8 +353,8 @@ mod tests {
         );
         assert_eq!(split_host_port("::1", Some(53)), Ok(("::1".into(), 53)));
         assert_eq!(
-            split_host_port("udp://10.0.0.1:27015/", None),
-            Ok(("10.0.0.1".into(), 27015))
+            split_host_port("udp://10.1.2.1:27015/", None),
+            Ok(("10.1.2.1".into(), 27015))
         );
         assert!(split_host_port("example.com", None).is_err());
         assert!(split_host_port("example.com:0", None).is_err());
@@ -398,7 +398,7 @@ mod tests {
             );
         }
         // Private and loopback addresses are what monitors are for.
-        assert!(resolve_all("10.0.0.1", 80).await.is_ok());
+        assert!(resolve_all("10.1.2.1", 80).await.is_ok());
         assert!(resolve_all("127.0.0.1", 80).await.is_ok());
         assert!(resolve_all("::1", 80).await.is_ok());
     }

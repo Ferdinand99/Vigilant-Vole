@@ -44,9 +44,9 @@ fn targets_pick_the_game_and_its_default_port() {
             true,
         ),
         (
-            "bedrock://10.0.0.5",
+            "bedrock://10.1.2.5",
             Game::Bedrock,
-            "10.0.0.5",
+            "10.1.2.5",
             19132,
             false,
         ),

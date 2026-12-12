@@ -161,12 +161,12 @@ fn ping_answers_map_to_outcomes() {
         Some("pong from nas (100.64.0.5) direct via 192.0.2.5:41641 in 3 ms")
     );
     let relay = pong(
-        r#"{"NodeIP":"100.64.0.5","LatencySeconds":0.009,"PeerRelay":"10.0.0.1:7777:vni:1"}"#,
+        r#"{"NodeIP":"100.64.0.5","LatencySeconds":0.009,"PeerRelay":"10.1.2.1:7777:vni:1"}"#,
         PingType::Disco,
     );
     assert_eq!(
         relay.message.as_deref(),
-        Some("pong from nas (100.64.0.5) via peer relay 10.0.0.1:7777:vni:1 in 9 ms")
+        Some("pong from nas (100.64.0.5) via peer relay 10.1.2.1:7777:vni:1 in 9 ms")
     );
     let tsmp = pong(
         r#"{"NodeIP":"100.64.0.5","NodeName":"nas","LatencySeconds":0.004,"PeerAPIPort":12345}"#,

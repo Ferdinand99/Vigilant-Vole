@@ -272,8 +272,8 @@ mod tests {
             &Method::POST,
             "/login",
             &h(&[
-                ("host", "10.0.0.5:3001"),
-                ("origin", "http://10.0.0.5:3001")
+                ("host", "10.1.2.5:3001"),
+                ("origin", "http://10.1.2.5:3001")
             ]),
             false,
             Some("https://vole.example")

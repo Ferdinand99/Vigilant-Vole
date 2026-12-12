@@ -972,7 +972,7 @@ fn check_from_names_an_agent_and_round_trips() {
 monitors:
   - name: NAS
     monitor_type: tcp
-    target: 10.0.3.7:445
+    target: 192.168.1.7:445
     check_from: home
   - name: Website
     monitor_type: http
@@ -1020,14 +1020,14 @@ fn check_from_errors_name_the_problem() {
 monitors:
   - name: Unknown
     monitor_type: tcp
-    target: 10.0.3.7:445
+    target: 192.168.1.7:445
     check_from: Cabin
   - name: Push
     monitor_type: push
     check_from: Home
   - name: Both
     monitor_type: tcp
-    target: 10.0.3.8:22
+    target: 192.168.1.8:22
     check_from: Home
     run_on_agents: true
 "#,

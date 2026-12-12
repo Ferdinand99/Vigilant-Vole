@@ -304,8 +304,8 @@ mod tests {
             Ok(Some("https://up.example.com".into()))
         );
         assert_eq!(
-            normalize_base_url("http://10.0.0.5:3001/app/"),
-            Ok(Some("http://10.0.0.5:3001/app".into()))
+            normalize_base_url("http://10.1.2.5:3001/app/"),
+            Ok(Some("http://10.1.2.5:3001/app".into()))
         );
         assert_eq!(normalize_base_url(""), Ok(None));
         for bad in [

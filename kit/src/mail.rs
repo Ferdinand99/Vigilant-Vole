@@ -449,7 +449,7 @@ mod tests {
         ] {
             assert!(with(local, "none", "mailer").is_ok(), "{local}");
         }
-        for remote in ["10.0.0.5", "localhost.example.com", "127.0.0.1.example.com"] {
+        for remote in ["10.1.2.5", "localhost.example.com", "127.0.0.1.example.com"] {
             assert!(with(remote, "none", "mailer").is_err(), "{remote}");
         }
         // A saved password counts as credentials, too.
