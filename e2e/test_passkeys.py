@@ -13,7 +13,7 @@ import pyotp
 from playwright.sync_api import Page, expect
 
 from conftest import ADMIN_PASSWORD, ADMIN_USER, App, ConsoleWatch, ContextFactory, run_setup
-from helpers import ui_login, ui_logout
+from helpers import account_button, ui_login, ui_logout
 
 
 def virtual_authenticator(page: Page) -> tuple[object, str]:
@@ -94,9 +94,7 @@ def test_passkey_added_under_security_then_logs_in_without_password_or_code(
     # must be there without a reload.
     page.goto("/")
     page.evaluate("window.vvNoReload = true")
-    page.locator(".topnav").get_by_role("link", name="Settings").click()
-    expect(page).to_have_url(re.compile(r"/settings(/general)?$"))
-    page.locator(".settings-nav").get_by_role("link", name="Security").click()
+    page.locator(".side-nav").get_by_role("link", name="Security").click()
     expect(page).to_have_url(origin + "/settings/security")
     assert page.evaluate("window.vvNoReload === true"), "the navigation reloaded the page"
     expect(page.get_by_role("button", name="Add passkey")).to_be_visible()
@@ -114,9 +112,9 @@ def test_passkey_added_under_security_then_logs_in_without_password_or_code(
     # Away and back a few times by link: the form still sends one request.
     page.evaluate("window.vvNoReload = true")
     for _ in range(2):
-        page.locator(".settings-nav").get_by_role("link", name="General").click()
+        page.locator(".side-nav").get_by_role("link", name="General").click()
         expect(page).to_have_url(re.compile(r"/settings(/general)?$"))
-        page.locator(".settings-nav").get_by_role("link", name="Security").click()
+        page.locator(".side-nav").get_by_role("link", name="Security").click()
         expect(page).to_have_url(origin + "/settings/security")
     assert page.evaluate("window.vvNoReload === true"), "the navigation reloaded the page"
     options_requests: list[str] = []
@@ -141,7 +139,7 @@ def test_passkey_added_under_security_then_logs_in_without_password_or_code(
     # itself. Either way: no password, no code.
     ui_logout(page)
     expect(page).to_have_url(origin + "/")
-    expect(page.get_by_role("button", name="Account and appearance")).to_be_visible()
+    expect(account_button(page)).to_be_visible()
 
     # The button, in a browser without passkey autofill.
     page.add_init_script("PublicKeyCredential.isConditionalMediationAvailable = () => Promise.resolve(false);")
@@ -149,7 +147,7 @@ def test_passkey_added_under_security_then_logs_in_without_password_or_code(
     expect(page.get_by_label("Username")).to_have_attribute("autocomplete", "username webauthn")
     page.get_by_role("button", name="Log in with a passkey").click()
     expect(page).to_have_url(origin + "/")
-    expect(page.get_by_role("button", name="Account and appearance")).to_be_visible()
+    expect(account_button(page)).to_be_visible()
 
     page.goto("/settings/security")
     expect(page.locator("#passkeys")).to_contain_text("Last used")

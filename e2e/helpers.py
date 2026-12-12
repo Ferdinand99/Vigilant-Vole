@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from playwright.sync_api import APIRequestContext, Page, expect
+from playwright.sync_api import APIRequestContext, Locator, Page, expect
 
 TARGET_FIELD = {
     "http": "#f-target_url",
@@ -99,8 +99,13 @@ def ui_login(page: Page, username: str, password: str) -> None:
     page.get_by_role("button", name="Log in", exact=True).click()
 
 
+def account_button(page: Page) -> Locator:
+    """The button that opens the account menu: the foot of the side menu."""
+    return page.locator("button.side-account")
+
+
 def ui_logout(page: Page) -> None:
-    page.get_by_role("button", name="Account and appearance").click()
+    account_button(page).click()
     page.get_by_role("button", name="Log out").click()
     expect(page).to_have_url(re.compile(r"/login$"))
 

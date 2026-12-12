@@ -160,6 +160,13 @@ impl KitFeatures {
     };
 }
 
+impl KitFeatures {
+    /// Whether the signed-in pages use the side menu ([`Shell::Sidebar`]).
+    pub fn sidebar(&self) -> bool {
+        matches!(self.shell, Shell::Sidebar(_))
+    }
+}
+
 impl Default for KitFeatures {
     fn default() -> Self {
         Self::DEFAULT

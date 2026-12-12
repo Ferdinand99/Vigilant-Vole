@@ -4,9 +4,9 @@
 
 {% block content %}
 {%- if f.is_edit %}
-{% call m::page_header(f.heading.as_str(), "", f.cancel_href.as_str(), tr("form.back_monitor")) %}{% endcall %}
+{% call m::page_header(f.heading.as_str(), "", f.cancel_href.as_str(), tr("form.back_monitor"), "pulse") %}{% endcall %}
 {%- else %}
-{% call m::page_header(f.heading.as_str(), tr("form.new_sub"), f.cancel_href.as_str()) %}{% endcall %}
+{% call m::page_header(f.heading.as_str(), tr("form.new_sub"), f.cancel_href.as_str(), "", "pulse") %}{% endcall %}
 {%- endif %}
 
 <form class="form form-narrow" method="post" action="{{ f.action }}" data-warn-unsaved novalidate>

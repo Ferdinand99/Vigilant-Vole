@@ -17,7 +17,7 @@ def log_in(page: Page, username: str, password: str) -> None:
 
 
 def log_out(page: Page) -> None:
-    page.get_by_role("button", name="Account and appearance").click()
+    page.locator("button.side-account").click()
     page.get_by_role("button", name="Log out").click()
     expect(page).to_have_url(re.compile(r"/login$"))
 
@@ -37,7 +37,7 @@ def test_setup_wizard_then_logout_and_login(fresh_app: App, new_context: Context
 
     expect(page).to_have_url(fresh_app.url("/"))
     expect(page.get_by_role("heading", name="Monitors", level=1)).to_be_visible()
-    expect(page.locator(".brand")).to_contain_text("Wizard Vole")
+    expect(page.locator(".side-head .brand")).to_contain_text("Wizard Vole")
 
     # The wizard is closed for good once an admin exists.
     page.goto("/setup")

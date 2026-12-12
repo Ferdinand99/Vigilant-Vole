@@ -71,6 +71,24 @@ async fn the_menu_has_the_products_sections_and_marks_the_current_page() {
 }
 
 #[tokio::test]
+async fn the_kits_page_titles_carry_the_picture_of_their_menu_entry() {
+    let mut app = app().await;
+    for (path, icon) in [
+        ("/settings/users", "users"),
+        ("/settings/security", "shield"),
+        ("/settings/tokens", "key"),
+    ] {
+        let html = app.get(path).await.body;
+        assert!(
+            html.contains(&format!(
+                "<h1 class=\"page-title page-title-icon\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"/static/icons.svg#{icon}\"></use></svg><span>"
+            )),
+            "{path}"
+        );
+    }
+}
+
+#[tokio::test]
 async fn the_settings_pages_lose_their_tab_column() {
     let mut app = app().await;
     let page = app.get("/settings/security").await.body;

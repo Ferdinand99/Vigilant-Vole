@@ -356,7 +356,8 @@ themed already.
 ### Page header
 `header.page-head` > optional `a.page-back` (chevron + label) > `.page-head-row` > `.page-head-text` (`h1.page-title`, optional `.page-title-group` to put a pill next to it, `p.page-sub`, optional `.tags`) + `.page-actions`.
 Single-button `<form>`s inside `.page-actions` lay out like plain buttons (`display: contents`). On phones the actions fill the width; add `.btn-collapse` (+ `aria-label`) to a labelled button to make it icon-only under 560px when four actions would not fit (monitor detail “Check now”).
-Macro: `{% call m::page_header(title, subtitle="", back_href="", back_label="Back") %}actions{% endcall %}`.
+Macro: `{% call m::page_header(title, subtitle="", back_href="", back_label="Back", icon="") %}actions{% endcall %}`.
+A product on the side-menu shell passes `icon` (a name from `icons.svg`, normally the one of the page's menu entry): the title becomes `h1.page-title.page-title-icon` with the picture in front, in the brand colour. On the top bar the icon is ignored.
 
 ### Sections
 `.section` (column, 12px gap) > `.section-head` (`h2.section-title`, `.section-sub`, `.toolbar` for actions) > card/list > `p.section-foot` (help under a group).
@@ -608,7 +609,7 @@ Events to send from the server via `HX-Trigger`: `vv:toast` (`{message, kind}`),
 | uptime | `(Option<f64>)` → "99.95%" or — |
 | ms | `(Option<i64>)` → "120 ms" or — |
 | time_ago | `(datetime)` |
-| page_header (call) | `(title, subtitle="", back_href="", back_label="Back")` |
+| page_header (call) | `(title, subtitle="", back_href="", back_label="Back", icon="")` |
 | section_head (call) | `(title, subtitle="", id="")` |
 | card_head (call) | `(title, subtitle="")` |
 | empty_state | `(icon_name, title, text, action_href="", action_label="")` |

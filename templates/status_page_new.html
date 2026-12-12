@@ -2,7 +2,7 @@
 {% import "kit/macros.html" as m %}
 
 {% block content %}
-{% call m::page_header(tr("sp.new"), tr("sp.new_sub"), "/status-pages", tr("nav.status_pages")) %}{% endcall %}
+{% call m::page_header(tr("sp.new"), tr("sp.new_sub"), "/status-pages", tr("nav.status_pages"), "globe") %}{% endcall %}
 
 <form class="form form-narrow" method="post" action="/status-pages/new" data-warn-unsaved>
   <section class="form-section" aria-labelledby="sec-basics">

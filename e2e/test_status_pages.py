@@ -21,7 +21,9 @@ def drag_handle_above(page: Page, handle, target) -> None:
     page.mouse.down()
     page.mouse.move(x, y - 8, steps=4)
     page.mouse.move(x, tb["y"] + 2, steps=12)
-    page.mouse.move(x, tb["y"] - 4, steps=4)
+    # Let go inside the list: the item is clipped to it, and a pointer above the list
+    # is over the section's header, which gets the pointerup instead of the handle.
+    page.mouse.move(x, tb["y"] + 6, steps=4)
     page.mouse.up()
 
 

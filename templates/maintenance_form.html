@@ -3,9 +3,9 @@
 
 {% block content %}
 {%- if window_id == 0 %}
-{% call m::page_header(tr("mw.schedule"), "", "/maintenance", tr("nav.maintenance")) %}{% endcall %}
+{% call m::page_header(tr("mw.schedule"), "", "/maintenance", tr("nav.maintenance"), "wrench") %}{% endcall %}
 {%- else %}
-{% call m::page_header(tr("mw.edit"), "", "/maintenance", tr("nav.maintenance")) %}
+{% call m::page_header(tr("mw.edit"), "", "/maintenance", tr("nav.maintenance"), "wrench") %}
   <button type="button" class="btn btn-danger" hx-delete="/maintenance/{{ window_id }}" hx-swap="none" hx-confirm="{{ tr1("detail.delete_q", "name", form.title) }}"
     data-confirm-message="{{ tr("mw.delete_msg") }}">{{ m::icon("trash") }}<span>{{ tr("common.delete") }}</span></button>
 {% endcall %}

@@ -2,7 +2,7 @@
 {% import "macros.html" as m %}
 
 {% block settings_content %}
-{% call m::page_header(tr("nav.security"), tr("sec.sub")) %}{% endcall %}
+{% call m::page_header(tr("nav.security"), tr("sec.sub"), "", "", "shield") %}{% endcall %}
 
 {%- if !new_codes.is_empty() %}
 <section class="section" aria-labelledby="codes-title">

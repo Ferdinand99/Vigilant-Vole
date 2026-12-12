@@ -4,7 +4,11 @@
 <header class="page-head">
   <div class="page-head-row">
     <div class="page-head-text">
+      {%- if kit_features().sidebar() %}
+      <h1 class="page-title page-title-icon">{{ m::icon("pulse") }}<span>{{ tr("dashboard.title") }}</span></h1>
+      {%- else %}
       <h1 class="page-title">{{ tr("dashboard.title") }}</h1>
+      {%- endif %}
       {%- if data.select_mode %}
       <p class="page-sub">{{ tr("dashboard.select_sub") }}</p>
       {%- else if data.total_all > 0 %}

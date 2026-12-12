@@ -2,7 +2,7 @@
 {% import "kit/macros.html" as m %}
 
 {% block settings_content %}
-{% call m::page_header(tr("live.title"), tr("live.sub"), "/settings/notifications", tr("nav.notifications")) %}
+{% call m::page_header(tr("live.title"), tr("live.sub"), "/settings/notifications", tr("nav.notifications"), "megaphone") %}
   {{ m::link_button("/settings/notifications/boards/new", tr("live.add"), "primary", "plus") }}
 {% endcall %}
 

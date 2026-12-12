@@ -377,6 +377,8 @@ async fn the_kits_pages_carry_the_demos_name() {
     assert!(tokens.contains("Let scripts read or change your notes."));
     let tabs = app.get("/settings/users").await.body;
     assert!(tabs.contains("Editors can also write and delete them."));
+    // The top bar shows no picture beside a page title, whatever the page asks for.
+    assert!(!tabs.contains("page-title-icon"));
     for tab in [
         "/settings/general",
         "/settings/users",

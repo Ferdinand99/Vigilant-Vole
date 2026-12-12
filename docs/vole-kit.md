@@ -265,7 +265,10 @@ sections, and at the foot the account (name, role) with its menu: Security,
 API tokens, API reference, the theme choice and Log out. On a phone the menu is
 a drawer that a bar at the top opens (focus stays inside while it is open;
 Escape and the backdrop close it). The settings pages lose their tab
-column, since the tabs are entries of the menu. Sign-in, setup and public pages
+column, since the tabs are entries of the menu. A page title can carry the
+picture of its entry: pass `icon` (a name from `icons.svg`) as the fifth
+argument of the `page_header` macro, and the shell shows it in front of the
+title (the top bar ignores it). Sign-in, setup and public pages
 keep their layouts, and the page policy is the same as before: the shell adds
 `/static/shell.css` and `/static/shell.js` (files of the kit, linked only by
 pages that use the shell, but served by the kit for every product, so a product
