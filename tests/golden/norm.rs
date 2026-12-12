@@ -104,7 +104,7 @@ pub fn dates(s: &str, lang: Lang) -> String {
     let s = ISO_DATETIME.replace_all(s, "<DATETIME>");
     let s = ISO_DATE.replace_all(&s, "<DATE>").into_owned();
 
-    let today = jiff::Zoned::now()
+    let today = jiff::ZonedDateTime::now()
         .with_time_zone(jiff::tz::TimeZone::UTC)
         .date();
     let mut forms: Vec<(String, String)> = Vec::new();
