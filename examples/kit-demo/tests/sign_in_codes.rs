@@ -527,7 +527,7 @@ async fn an_admin_resets_and_the_user_signs_in_with_the_code_once() {
     let (app, mut admin) = App::set_up().await;
     let bob = app.add_user("bob", Some(TEMP)).await;
     // Bob is signed in on another device.
-    let mut old = Browser::at("10.0.0.2:1");
+    let mut old = Browser::at("10.1.2.2:1");
     app.post(
         &mut old,
         "/login",
@@ -584,7 +584,7 @@ async fn an_admin_resets_and_the_user_signs_in_with_the_code_once() {
     assert!((hours - 24.0).abs() < 0.01, "{hours}");
 
     // The form.
-    let mut bob_browser = Browser::at("10.0.0.3:1");
+    let mut bob_browser = Browser::at("10.1.2.3:1");
     let form = app.get(&mut bob_browser, "/sign-in-code").await;
     assert_eq!(form.status, StatusCode::OK, "{}", form.body);
     assert_eq!(form.headers.get(header::CACHE_CONTROL).unwrap(), "no-store");
@@ -596,7 +596,7 @@ async fn an_admin_resets_and_the_user_signs_in_with_the_code_once() {
     ] {
         assert!(form.body.contains(needle), "{needle}");
     }
-    let login = app.get(&mut Browser::at("10.0.0.4:1"), "/login").await;
+    let login = app.get(&mut Browser::at("10.1.2.4:1"), "/login").await;
     assert!(
         login.body.contains("href=\"/sign-in-code\""),
         "the sign-in page links it"
@@ -624,7 +624,7 @@ async fn an_admin_resets_and_the_user_signs_in_with_the_code_once() {
     assert!(res.location().starts_with("/login"), "{}", res.location());
 
     // It works once.
-    let mut again = Browser::at("10.0.0.5:1");
+    let mut again = Browser::at("10.1.2.5:1");
     let res = app
         .redeem(&mut again, "bob", &code, "Another-Pass-2026!")
         .await;

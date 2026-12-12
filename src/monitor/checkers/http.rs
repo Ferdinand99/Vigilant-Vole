@@ -1314,7 +1314,7 @@ mod server_tests {
         assert!(redirect_refusal(&first, &meta, 5, false).is_some());
         assert!(redirect_refusal(&first, &url("http://[fe80::1]/"), 5, false).is_some());
         assert_eq!(
-            redirect_refusal(&first, &url("http://10.0.0.5/"), 5, false),
+            redirect_refusal(&first, &url("http://10.1.2.5/"), 5, false),
             None
         );
         // The limit: the original plus five hops.

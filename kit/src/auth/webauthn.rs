@@ -854,8 +854,8 @@ mod tests {
             "",
             "not a url",
             "http://vole.example",
-            "http://10.0.3.26:3001",
-            "https://10.0.3.26",
+            "http://192.168.1.20:3001",
+            "https://192.168.1.20",
             "https://[::1]:3001",
             "ftp://vole.example",
         ] {

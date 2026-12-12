@@ -594,7 +594,7 @@ mod tests {
 
     #[test]
     fn client_ip_ignores_forwarded_for_unless_trusted() {
-        let peer: SocketAddr = "10.0.0.2:5555".parse().unwrap();
+        let peer: SocketAddr = "10.1.2.2:5555".parse().unwrap();
         let h = headers(&[("x-forwarded-for", "6.6.6.6, 203.0.113.9")]);
         assert_eq!(client_ip(&h, Some(peer), false), Some(peer.ip()));
         assert_eq!(client_ip(&h, Some(peer), true), "203.0.113.9".parse().ok());

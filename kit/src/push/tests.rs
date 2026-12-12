@@ -129,7 +129,7 @@ fn relay_urls_are_https_or_local() {
         "https://pigeon.example.com/",
         "http://127.0.0.1:8080",
         "http://localhost:3000/",
-        "http://10.0.3.26:8080",
+        "http://192.168.1.20:8080",
         "http://[::1]:8080",
     ] {
         assert!(relay::validate_relay_url(ok).is_ok(), "{ok}");

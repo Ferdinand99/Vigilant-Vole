@@ -357,7 +357,7 @@ mod tests {
         for ok in [
             "ws://chrome:9222/devtools/browser/abc",
             "wss://chrome.example.com?token=x",
-            "http://10.0.0.5:9222",
+            "http://10.1.2.5:9222",
             "https://b.example",
         ] {
             assert!(parse(ok).is_ok(), "{ok}");

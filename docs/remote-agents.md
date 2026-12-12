@@ -53,7 +53,7 @@ nothing to run.
 
 ## Checks only an agent can reach
 
-Some things can only be checked from one place: a NAS at `10.0.3.7`, a router's admin page, the Docker containers
+Some things can only be checked from one place: a NAS at `192.168.1.7`, a router's admin page, the Docker containers
 on the home server. Run Vigilant Vole on a public VPS, run an agent (the same image, `agent` mode) on the home
 server, and pick that agent under **Check from** on the monitor's form (below *Remote agents*; the default is
 *This server*):

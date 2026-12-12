@@ -411,7 +411,7 @@ mod tests {
         let base = NewMonitor {
             name: "nas".into(),
             monitor_type: MonitorType::Tcp,
-            target: "10.0.3.7:445".into(),
+            target: "192.168.1.7:445".into(),
             check_from_agent_id: Some(id),
             ..NewMonitor::default()
         };

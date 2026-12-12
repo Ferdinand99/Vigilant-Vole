@@ -333,7 +333,7 @@ fn shown_code(body: &str) -> Option<String> {
 #[tokio::test]
 async fn the_page_leads_to_the_products_password_page() {
     let (app, _admin) = App::set_up().await;
-    let mut guest = Browser::at("10.0.0.1:1");
+    let mut guest = Browser::at("10.1.2.1:1");
     let res = app.get(&mut guest, "/sign-in-code").await;
     assert_eq!(res.status, StatusCode::SEE_OTHER, "{}", res.body);
     assert_eq!(res.location(), "/vault/password?code=1");
@@ -416,7 +416,7 @@ async fn an_admin_needs_a_fresh_confirmation_and_it_is_used_up() {
         .await;
     assert_eq!(res.status, StatusCode::SEE_OTHER);
     assert_eq!(app.codes_in_db().await, 1, "only bob's, already used");
-    let mut b = Browser::at("10.0.0.2:1");
+    let mut b = Browser::at("10.1.2.2:1");
     app.get(&mut b, "/vault/as?user=bob").await;
     app.get(&mut b, "/vault/reauth").await;
     let res = app
@@ -429,7 +429,7 @@ async fn an_admin_needs_a_fresh_confirmation_and_it_is_used_up() {
 async fn redeeming_uses_the_code_up_and_signs_the_user_out() {
     let (app, _admin) = App::set_up().await;
     let bob = app.add_user("bob").await;
-    let mut old = Browser::at("10.0.1.1:1");
+    let mut old = Browser::at("10.1.3.1:1");
     app.get(&mut old, "/vault/as?user=bob").await;
     assert_eq!(app.get(&mut old, "/").await.status, StatusCode::OK);
     app.core
@@ -542,7 +542,7 @@ async fn the_product_page_redeems_and_signs_in() {
     let (app, _admin) = App::set_up().await;
     let bob = app.add_user("bob").await;
     let code = app.code_for(bob).await;
-    let mut b = Browser::at("10.0.2.1:1");
+    let mut b = Browser::at("10.1.4.1:1");
     let res = app
         .post(
             &mut b,
@@ -554,7 +554,7 @@ async fn the_product_page_redeems_and_signs_in() {
     assert!(b.signed_in());
     assert_eq!(app.get(&mut b, "/").await.status, StatusCode::OK);
     assert_eq!(app.user("bob").await.password_hash, "!external-new");
-    let mut again = Browser::at("10.0.2.2:1");
+    let mut again = Browser::at("10.1.4.2:1");
     let res = app
         .post(
             &mut again,

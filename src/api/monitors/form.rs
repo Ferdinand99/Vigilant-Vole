@@ -1727,7 +1727,7 @@ mod tests {
             agent_ids: vec![4, 9],
             ..FormContext::default()
         };
-        let http = base_pairs("http", "http://10.0.3.7/");
+        let http = base_pairs("http", "http://192.168.1.7/");
         let ok = run(with(http.clone(), "check_from_agent_id", "9"), &cx).unwrap();
         assert_eq!(ok.monitor.check_from_agent_id, Some(9));
         assert_eq!(
@@ -1768,7 +1768,7 @@ mod tests {
             ..FormContext::default()
         };
         let checked = with(
-            base_pairs("http", "http://10.0.3.7/"),
+            base_pairs("http", "http://192.168.1.7/"),
             "check_from_agent_id",
             "4",
         );
@@ -1816,7 +1816,7 @@ mod tests {
             (MonitorType::Http, "https://example.com", true),
             (MonitorType::Http, "example.com", false),
             (MonitorType::Http, "ftp://example.com", false),
-            (MonitorType::Keyword, "http://10.0.0.1:8080/x", true),
+            (MonitorType::Keyword, "http://10.1.2.1:8080/x", true),
             (MonitorType::Tcp, "db.internal:5432", true),
             (MonitorType::Tcp, "[::1]:22", true),
             (MonitorType::Tcp, "db.internal", false),
@@ -1846,10 +1846,10 @@ mod tests {
             (MonitorType::RealBrowser, "http://169.254.0.1/", false),
             (MonitorType::Tcp, "169.254.169.254:80", false),
             (MonitorType::Tcp, "[fe80::1]:22", false),
-            (MonitorType::Tcp, "10.0.0.1:22", true),
+            (MonitorType::Tcp, "10.1.2.1:22", true),
             (MonitorType::Websocket, "ws://169.254.169.254/", false),
-            (MonitorType::Websocket, "ws://10.0.0.1/", true),
-            (MonitorType::Http, "http://10.0.0.1:8080/", true),
+            (MonitorType::Websocket, "ws://10.1.2.1/", true),
+            (MonitorType::Http, "http://10.1.2.1:8080/", true),
             (MonitorType::Http, "http://localhost:3001/", true),
         ];
         for (kind, target, ok) in cases {

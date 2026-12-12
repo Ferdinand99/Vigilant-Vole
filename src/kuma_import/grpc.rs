@@ -86,7 +86,7 @@ mod tests {
                  "grpcProtobuf": "syntax = \"proto3\";\npackage demo.v1;\nservice Greeter { rpc SayHello (Req) returns (Rep); }\nmessage Req { string name = 1; }\nmessage Rep { string message = 1; }\n",
                  "grpcBody": "{\"name\": \"vole\"}", "grpcMetadata": "{\"x-team\": \"ops\"}",
                  "keyword": "Hello", "invertKeyword": true, "interval": 60},
-                {"id": 2, "name": "Plain", "type": "grpc-keyword", "grpcUrl": "10.0.0.5:9000",
+                {"id": 2, "name": "Plain", "type": "grpc-keyword", "grpcUrl": "10.1.2.5:9000",
                  "grpcServiceName": "Health", "grpcMethod": "check", "grpcMetadata": "not json", "keyword": "SERVING"},
                 {"id": 3, "name": "Broken", "type": "grpc-keyword", "grpcUrl": "h:1"}
             ]
@@ -124,7 +124,7 @@ mod tests {
         );
         assert_eq!(o["http_headers"]["x-team"], "ops");
         let plain = doc("Plain");
-        assert_eq!(plain.target, "grpc://10.0.0.5:9000/Health/check");
+        assert_eq!(plain.target, "grpc://10.1.2.5:9000/Health/check");
         assert!(
             !plain.options.contains_key("http_headers")
                 && !plain.options.contains_key("grpc_proto")

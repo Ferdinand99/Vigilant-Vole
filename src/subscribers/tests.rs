@@ -38,7 +38,7 @@ fn only_public_addresses_pass_the_guard() {
         "fd12:3456::1",
         "ff02::1",
         "::ffff:127.0.0.1",
-        "::ffff:10.0.0.1",
+        "::ffff:10.1.2.1",
         "2001:db8::1",
         // Translated and tunnelled addresses lead to the IPv4 inside.
         "64:ff9b::7f00:1",

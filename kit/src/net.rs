@@ -232,7 +232,7 @@ mod tests {
     fn lan_loopback_and_public_addresses_stay_allowed() {
         for good in [
             "127.0.0.1",
-            "10.0.3.26",
+            "192.168.1.20",
             "172.16.0.5",
             "192.168.1.10",
             "100.64.0.1",
@@ -255,7 +255,7 @@ mod tests {
         assert_eq!(check_host("169.254.169.254"), Err(Forbidden));
         assert_eq!(check_host("[fe80::1]"), Err(Forbidden));
         assert_eq!(check_host("fe80::1"), Err(Forbidden));
-        assert_eq!(check_host("10.0.0.1"), Ok(()));
+        assert_eq!(check_host("10.1.2.1"), Ok(()));
         assert_eq!(check_host("ntfy.lan"), Ok(()));
     }
 

@@ -636,7 +636,7 @@ mod tests {
             "/admin",
             "/vault/x?a=1",
             "https://example.com/a",
-            "http://10.0.0.1:3000/",
+            "http://10.1.2.1:3000/",
         ] {
             assert!(is_safe_link(good), "{good}");
         }
