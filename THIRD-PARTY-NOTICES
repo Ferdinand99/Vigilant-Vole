@@ -2020,7 +2020,7 @@ Used by:
   itoa 1.0.18 (https://github.com/dtolnay/itoa)
   minimal-lexical 0.2.1 (https://github.com/Alexhuszagh/minimal-lexical)
   once_cell 1.21.4 (https://github.com/matklad/once_cell)
-  pin-project-lite 0.2.17 (https://github.com/taiki-e/pin-project-lite)
+  pin-project-lite 0.2.19 (https://github.com/taiki-e/pin-project-lite)
   portable-atomic 1.15.0 (https://github.com/taiki-e/portable-atomic)
   proc-macro2 1.0.107 (https://github.com/dtolnay/proc-macro2)
   prost-reflect 0.16.5 (https://github.com/andrewhickman/prost-reflect)
@@ -2028,11 +2028,11 @@ Used by:
   protox-parse 0.10.0 (https://github.com/andrewhickman/protox)
   quote 1.0.47 (https://github.com/dtolnay/quote)
   rustc-hash 2.1.3 (https://github.com/rust-lang/rustc-hash)
-  serde 1.0.229 (https://github.com/serde-rs/serde)
-  serde_core 1.0.229 (https://github.com/serde-rs/serde)
-  serde_derive 1.0.229 (https://github.com/serde-rs/serde)
+  serde 1.0.230 (https://github.com/serde-rs/serde)
+  serde_core 1.0.230 (https://github.com/serde-rs/serde)
+  serde_derive 1.0.230 (https://github.com/serde-rs/serde)
   serde_html_form 0.2.8 (https://github.com/jplatte/serde_html_form)
-  serde_json 1.0.154 (https://github.com/serde-rs/json)
+  serde_json 1.0.157 (https://github.com/serde-rs/json)
   serde_path_to_error 0.1.20 (https://github.com/dtolnay/path-to-error)
   serde_repr 0.1.21 (https://github.com/dtolnay/serde-repr)
   syn 2.0.119 (https://github.com/dtolnay/syn)
@@ -3480,7 +3480,7 @@ DEALINGS IN THE SOFTWARE.
 --- MIT ---
 
 Used by:
-  email-encoding 0.4.3 (https://github.com/lettre/email-encoding)
+  email-encoding 0.4.4 (https://github.com/lettre/email-encoding)
 
 MIT License
 
@@ -4565,7 +4565,7 @@ DEALINGS IN THE SOFTWARE.
 --- MIT ---
 
 Used by:
-  lettre 0.11.24 (https://github.com/lettre/lettre)
+  lettre 0.11.26 (https://github.com/lettre/lettre)
 
 Copyright (c) 2014-2024 Alexis Mousset <contact@amousset.me>
 Copyright (c) 2019-2025 Paolo Barbolini <paolo@paolo565.org>
@@ -6590,7 +6590,7 @@ Used by:
   tinystr 0.8.4 (https://github.com/unicode-org/icu4x)
   writeable 0.6.4 (https://github.com/unicode-org/icu4x)
   yoke 0.8.3 (https://github.com/unicode-org/icu4x)
-  yoke-derive 0.8.3 (https://github.com/unicode-org/icu4x)
+  yoke-derive 0.8.4 (https://github.com/unicode-org/icu4x)
   zerofrom 0.1.8 (https://github.com/unicode-org/icu4x)
   zerofrom-derive 0.1.8 (https://github.com/unicode-org/icu4x)
   zerotrie 0.2.5 (https://github.com/unicode-org/icu4x)
