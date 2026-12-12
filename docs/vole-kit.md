@@ -59,6 +59,7 @@ features from `[workspace.dependencies]`:
 * web: axum, axum-extra, askama, tokio, reqwest
 * database: rusqlite, deadpool-sqlite, rust-embed
 * data and errors: serde, serde_json, time, jiff, url, tracing, thiserror
+  (a product must use the same jiff major as the kit: jiff 1 since vole-kit 0.11)
 * crypto: rand, hex, sha2, base64, argon2, totp-rs, qrcode, regex, aws-lc-rs
   and ciborium (passkeys; aws-lc-rs is also rustls' crypto)
 * mail and TLS: lettre, rustls, rustls-native-certs, webpki-root-certs, futures-util

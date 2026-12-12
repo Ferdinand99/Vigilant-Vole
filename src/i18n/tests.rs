@@ -809,7 +809,7 @@ fn dates_and_durations_render_in_every_language() {
     let date = jiff::civil::date(2026, 3, 9);
     let z = date
         .at(14, 5, 0, 0)
-        .to_zoned(jiff::tz::TimeZone::UTC)
+        .to_zoned_datetime(jiff::tz::TimeZone::UTC)
         .expect("zoned");
     for lang in Lang::all() {
         let (nine, year, time) = (
@@ -907,7 +907,7 @@ fn english_and_bokmal_formats_are_unchanged() {
     );
     let z = date
         .at(14, 5, 0, 0)
-        .to_zoned(jiff::tz::TimeZone::UTC)
+        .to_zoned_datetime(jiff::tz::TimeZone::UTC)
         .expect("zoned");
     assert_eq!(fmt_datetime_in(Lang::EN, &z), "Oct 19, 2026, 14:05");
     assert_eq!(fmt_datetime_in(Lang::NB, &z), "19. okt. 2026, 14:05");
