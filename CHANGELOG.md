@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.19.0](https://github.com/Ferdinand99/Vigilant-Vole/compare/v0.18.1...v0.19.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* **kit:** vole-kit now uses jiff 1. Every kit function that takes a jiff type takes the jiff 1 type: i18n::fmt_short_datetime(_in) and fmt_datetime(_in) take &jiff::ZonedDateTime (was &jiff::Zoned); fmt_date(_in), fmt_day_month(_in), fmt_day_month_long(_in) and fmt_weekday_day_month_in take jiff 1's civil::Date. Products on vole-kit must depend on jiff 1 (one jiff in the tree) and call to_zoned_datetime where they called to_zoned.
+
+### Features
+
+* **kit:** move vole-kit and Vigilant Vole to jiff 1 ([#124](https://github.com/Ferdinand99/Vigilant-Vole/issues/124)) ([bbded34](https://github.com/Ferdinand99/Vigilant-Vole/commit/bbded341d64ef90fc858389890a6bea956dc339a))
+* **kit:** opt-in side-menu shell for the signed-in pages ([#120](https://github.com/Ferdinand99/Vigilant-Vole/issues/120)) ([b5027dd](https://github.com/Ferdinand99/Vigilant-Vole/commit/b5027dd079970de2ae0173492144c110dfdcda26))
+* the Hedgerow side menu and Ferret-style pages ([#126](https://github.com/Ferdinand99/Vigilant-Vole/issues/126)) ([3ad7695](https://github.com/Ferdinand99/Vigilant-Vole/commit/3ad7695fd43d4e8b6f83a22b0c9cdbf13943a1af))
+
+
+### Bug Fixes
+
+* **deps:** update cookie and url for RUSTSEC-2026-0594 and RUSTSEC-2026-0592 ([#119](https://github.com/Ferdinand99/Vigilant-Vole/issues/119)) ([e606eb7](https://github.com/Ferdinand99/Vigilant-Vole/commit/e606eb7a7354fc77b992da3b1d70ce69321f8eda))
+* **deps:** update serde_json and lettre for the RustSec advisories ([#125](https://github.com/Ferdinand99/Vigilant-Vole/issues/125)) ([3456796](https://github.com/Ferdinand99/Vigilant-Vole/commit/345679639543919771ac57241a646dbe56828efd))
+* **kit:** stop a stranger from holding back a user's sign-in code ([#114](https://github.com/Ferdinand99/Vigilant-Vole/issues/114)) ([22994c4](https://github.com/Ferdinand99/Vigilant-Vole/commit/22994c454c149faead9e86d1939c1c785f916fe8))
+
 ## [0.18.1](https://github.com/Ferdinand99/Vigilant-Vole/compare/v0.18.0...v0.18.1) (2026-11-19)
 
 
