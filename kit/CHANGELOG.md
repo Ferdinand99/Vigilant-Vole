@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.11.0](https://github.com/Ferdinand99/Vigilant-Vole/compare/vole-kit-v0.10.0...vole-kit-v0.11.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* **kit:** vole-kit now uses jiff 1. Every kit function that takes a jiff type takes the jiff 1 type: i18n::fmt_short_datetime(_in) and fmt_datetime(_in) take &jiff::ZonedDateTime (was &jiff::Zoned); fmt_date(_in), fmt_day_month(_in), fmt_day_month_long(_in) and fmt_weekday_day_month_in take jiff 1's civil::Date. Products on vole-kit must depend on jiff 1 (one jiff in the tree) and call to_zoned_datetime where they called to_zoned.
+
+### Features
+
+* **kit:** move vole-kit and Vigilant Vole to jiff 1 ([#124](https://github.com/Ferdinand99/Vigilant-Vole/issues/124)) ([bbded34](https://github.com/Ferdinand99/Vigilant-Vole/commit/bbded341d64ef90fc858389890a6bea956dc339a))
+* the Hedgerow side menu and Ferret-style pages ([#126](https://github.com/Ferdinand99/Vigilant-Vole/issues/126)) ([3ad7695](https://github.com/Ferdinand99/Vigilant-Vole/commit/3ad7695fd43d4e8b6f83a22b0c9cdbf13943a1af))
+
+
+### Bug Fixes
+
+* **kit:** read naturally in eight locales' site name help ([#128](https://github.com/Ferdinand99/Vigilant-Vole/issues/128)) ([11c2b06](https://github.com/Ferdinand99/Vigilant-Vole/commit/11c2b06e4fa4926abf980b2bdb6a77d8e4de3973))
+
 ## [0.10.0](https://github.com/Ferdinand99/Vigilant-Vole/compare/vole-kit-v0.9.1...vole-kit-v0.10.0) (2026-11-25)
 
 
