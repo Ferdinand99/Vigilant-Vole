@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.1](https://github.com/Ferdinand99/Vigilant-Vole/compare/v0.19.0...v0.19.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **kit:** read naturally in eight locales' site name help ([#128](https://github.com/Ferdinand99/Vigilant-Vole/issues/128)) ([11c2b06](https://github.com/Ferdinand99/Vigilant-Vole/commit/11c2b06e4fa4926abf980b2bdb6a77d8e4de3973))
+
 ## [0.19.0](https://github.com/Ferdinand99/Vigilant-Vole/compare/v0.18.1...v0.19.0) (2026-12-12)
 
 
